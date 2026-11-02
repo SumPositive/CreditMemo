@@ -1,8 +1,9 @@
-Neu in 2.9.1
+Änderungen in 2.9.1
 - Neue Zahlung: Gibt es bereits eine Zahlung mit gleichem Datum und Betrag, wirst du vor dem Sichern um Bestätigung gebeten
 - Betragstastatur: Unten rechts gibt es jetzt eine Bestätigungstaste. Wie bisher wird deine Eingabe auch beim Schließen übernommen
 - Methoden: Eine Methode mit Zahlungen wird jetzt nicht gelöscht, sondern als „Gekündigt“ behalten, damit der Verlauf erhalten bleibt. Löschst du eine gekündigte Methode, werden auch alle ihre Zahlungen gelöscht
 - Abbuchungsbeleg: Offene und bezahlte Posten werden jetzt gemeinsam angezeigt. Als bezahlt markierte Posten verschwinden nicht mehr aus der Liste
 - Tags: Du kannst jetzt wählen, wie du Tags auswählst: „Wählen & Fertig“ oder „Ein Tipp“
 - Zahlungsliste: Hat eine Zahlung keine Bezeichnung, wird stattdessen die erste Zeile der Notizen angezeigt
-- Abbuchungsstatus: Fehler behoben, durch den bezahlte Posten manchmal als offen angezeigt wurden
+- Abbuchungsstatus: Fehler behoben, durch die bezahlte Posten manchmal als offen angezeigt wurden oder beim Filtern nach Tag Zahlungen anderer Methoden erschienen
+- Backup: Schlägt der Export fehl, wird keine unvollständige Datei mehr geteilt. Nach dem Teilen wird die temporäre Datei gelöscht
