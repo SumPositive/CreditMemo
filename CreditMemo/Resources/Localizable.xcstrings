@@ -2387,6 +2387,216 @@
         }
       }
     },
+    "card.cancelled.badge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gekündigt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Closed"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解約済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해지됨"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已解約"
+          }
+        }
+      }
+    },
+    "card.cancelled.confirm.action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als gekündigt markieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark as Closed"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解約済みにする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해지됨으로 표시"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標記為已解約"
+          }
+        }
+      }
+    },
+    "card.cancelled.confirm.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt Zahlungen mit dieser Methode, daher wird sie nicht gelöscht, sondern als gekündigt behalten\n\nDer Verlauf bleibt erhalten, für neue Zahlungen ist sie nicht mehr wählbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some payments use this method, so it will be kept as closed instead of deleted\n\nIts history stays as is, and it can no longer be chosen for new payments"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この決済手段を使っている明細があるので、削除せずに解約済みとして残します\n\n履歴はそのまま残り、新しい決済では選べなくなります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 결제 수단을 사용하는 결제가 있어 삭제하지 않고 해지됨으로 남깁니다\n\n내역은 그대로 남고, 새 결제에서는 선택할 수 없게 됩니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有付款使用此付款方式，因此不刪除，改為保留為已解約\n\n紀錄維持原樣，新增付款時將無法選擇"
+          }
+        }
+      }
+    },
+    "card.cancelled.confirm.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als gekündigt markieren?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark as Closed?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解約済みにしますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해지됨으로 표시할까요?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標記為已解約？"
+          }
+        }
+      }
+    },
+    "card.cancelled.delete.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch alle %lld Zahlungen mit dieser Methode werden gelöscht\n\nUm sie zu behalten, exportiere sie vorher in den Einstellungen als JSON-Datei\n\nDiese Aktion kann nicht rückgängig gemacht werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All %lld payments that use this method will also be deleted\n\nTo keep them, export to a JSON file from Settings first\n\nThis action can't be undone"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この決済手段の明細%lld件もすべて削除します\n\n残したい場合は、先に設定からJSONファイルにエクスポートしてください\n\nこの操作は取り消せません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 결제 수단의 결제 %lld건도 모두 삭제됩니다\n\n남기려면 먼저 설정에서 JSON 파일로 내보내세요\n\n이 작업은 되돌릴 수 없습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用此付款方式的 %lld 筆付款也會全部刪除\n\n若要保留，請先在設定中匯出為 JSON 檔案\n\n此操作無法撤銷"
+          }
+        }
+      }
+    },
+    "card.cancelled.reopen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kündigung aufheben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo Closed"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解約を取り消す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "해지 취소"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消解約"
+          }
+        }
+      }
+    },
     "card.closingDay.debit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4666,6 +4876,115 @@
         }
       }
     },
+    "invoice.paidCollapsed.collapse" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einklappen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "たたむ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "접기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收合"
+          }
+        }
+      }
+    },
+    "invoice.paidCollapsed.count %@" : {
+      "comment" : "A label that shows the number of paid items that were paid after the debit. The argument is the count of paid items that were paid after the debit.",
+      "isCommentAutoGenerated" : true
+    },
+    "invoice.paidCollapsed.count %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Posten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld items"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld건"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 筆"
+          }
+        }
+      }
+    },
+    "invoice.paidCollapsed.expand" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausklappen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広げる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "펼치기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "展開"
+          }
+        }
+      }
+    },
     "invoice.reconciliation.adjustment.add" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4872,41 +5191,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已核對"
-          }
-        }
-      }
-    },
-    "invoice.reconciliation.inProgress" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abgleich läuft"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reconciling"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "照合中"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "대조 중"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "核對中"
           }
         }
       }
@@ -5187,6 +5471,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請將付款方式提供公司的帳單明細與 Deferin 的明細進行核對\n\n輸入帳單合計後，便會顯示差額與建議移動的明細\n\n請將付款「移至下次」或「移至本次」，或新增差額的明細，讓差額變為 0\n\n中途先儲存會成為「核對中」，差額為 0 時儲存則會成為「已核對」"
+          }
+        }
+      }
+    },
+    "invoice.reconciliation.inProgress" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgleich läuft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconciling"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照合中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대조 중"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "核對中"
           }
         }
       }
@@ -9322,6 +9641,111 @@
         }
       }
     },
+    "record.duplicate.confirm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장하기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存"
+          }
+        }
+      }
+    },
+    "record.duplicate.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt bereits %lld Zahlung(en) mit gleichem Datum und Betrag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld payment(s) with the same date and amount already exist"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "利用日と金額が同じ決済が%lld件あります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이용일과 금액이 같은 결제가 %lld건 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已有 %lld 筆日期與金額相同的付款"
+          }
+        }
+      }
+    },
+    "record.duplicate.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mögliches Duplikat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible Duplicate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重複していませんか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중복되지 않았나요?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "是否重複？"
+          }
+        }
+      }
+    },
     "record.edit.title.add" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9847,76 +10271,6 @@
         }
       }
     },
-    "record.filter.search" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suchen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "検索"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "검색"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "搜尋"
-          }
-        }
-      }
-    },
-    "record.filter.searching" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suche läuft…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Searching…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "検索中…"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "검색 중…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "搜尋中…"
-          }
-        }
-      }
-    },
     "record.filter.fullText" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10123,6 +10477,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜尋名稱"
+          }
+        }
+      }
+    },
+    "record.filter.search" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋"
+          }
+        }
+      }
+    },
+    "record.filter.searching" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche läuft…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색 중…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋中…"
           }
         }
       }
@@ -10371,6 +10795,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "常用付款設定"
+          }
+        }
+      }
+    },
+    "record.frequent.useOnce" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Häufige Zahlungen ausprobieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Frequent Payments"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よくある決済を使ってみる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자주 쓰는 결제 사용해 보기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "試用常用付款"
+          }
+        }
+      }
+    },
+    "record.frequent.useOnce.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Bereich, um Ihre meistgenutzten Zahlungen schnell per Tippen einzugeben\n\nTippen Sie auf eine Schaltfläche, um Label, Zahlungsmittel und Tags auf einmal einzutragen\n\nTippen Sie auf „Häufige Zahlungen ausprobieren“, um den Bereich nur dieses Mal anzuzeigen\n\nStellen Sie in den Einstellungen „Eingabehilfe für neue Zahlung“ auf „Häufige Zahlungen“, um ihn immer anzuzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A panel for entering your most-used payments quickly with a tap\n\nTap a button to fill in the label, payment method, and tags at once\n\nTap “Try Frequent Payments” to show the panel just this time\n\nSet “New Payment Assist” to “Frequent Payments” in Settings to always show it"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よく使う決済をボタンで素早く入力できるパネルです\n\nボタンをタップすると、ラベル・決済手段・タグがまとめて入ります\n\n「よくある決済を使ってみる」を押すと、今回だけパネルを表示します\n\n設定の「新しい決済の補助」を「よくある決済」にすると、常時表示されるようになります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자주 쓰는 결제를 버튼으로 빠르게 입력할 수 있는 패널입니다\n\n버튼을 누르면 라벨·결제 수단·태그가 한 번에 입력됩니다\n\n「자주 쓰는 결제 사용해 보기」를 누르면 이번에만 패널을 표시합니다\n\n설정의 「새 결제 입력 보조」를 「자주 쓰는 결제」로 하면 항상 표시됩니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可用按鈕快速輸入常用付款的面板\n\n點一下按鈕即可一次填入標籤、付款方式與標記\n\n按下「試用常用付款」，僅在本次顯示面板\n\n在設定中將「新增付款輔助」設為「常用付款」，即可隨時顯示"
           }
         }
       }
@@ -18389,6 +18883,76 @@
         }
       }
     },
+    "tag.pickMode.multiple" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wählen & Fertig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select & Done"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選んで決定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택 후 결정"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選後確定"
+          }
+        }
+      }
+    },
+    "tag.pickMode.oneTap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Tipp"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One Tap"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワンタップ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원탭"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "單點"
+          }
+        }
+      }
+    },
     "top.about" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19575,461 +20139,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點選麥克風開始"
-          }
-        }
-      }
-    },
-    "record.frequent.useOnce" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Häufige Zahlungen ausprobieren"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try Frequent Payments"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "よくある決済を使ってみる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "자주 쓰는 결제 사용해 보기"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "試用常用付款"
-          }
-        }
-      }
-    },
-    "record.frequent.useOnce.help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "よく使う決済をボタンで素早く入力できるパネルです\n\nボタンをタップすると、ラベル・決済手段・タグがまとめて入ります\n\n「よくある決済を使ってみる」を押すと、今回だけパネルを表示します\n\n設定の「新しい決済の補助」を「よくある決済」にすると、常時表示されるようになります"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A panel for entering your most-used payments quickly with a tap\n\nTap a button to fill in the label, payment method, and tags at once\n\nTap “Try Frequent Payments” to show the panel just this time\n\nSet “New Payment Assist” to “Frequent Payments” in Settings to always show it"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Bereich, um Ihre meistgenutzten Zahlungen schnell per Tippen einzugeben\n\nTippen Sie auf eine Schaltfläche, um Label, Zahlungsmittel und Tags auf einmal einzutragen\n\nTippen Sie auf „Häufige Zahlungen ausprobieren“, um den Bereich nur dieses Mal anzuzeigen\n\nStellen Sie in den Einstellungen „Eingabehilfe für neue Zahlung“ auf „Häufige Zahlungen“, um ihn immer anzuzeigen"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "자주 쓰는 결제를 버튼으로 빠르게 입력할 수 있는 패널입니다\n\n버튼을 누르면 라벨·결제 수단·태그가 한 번에 입력됩니다\n\n「자주 쓰는 결제 사용해 보기」를 누르면 이번에만 패널을 표시합니다\n\n설정의 「새 결제 입력 보조」를 「자주 쓰는 결제」로 하면 항상 표시됩니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "可用按鈕快速輸入常用付款的面板\n\n點一下按鈕即可一次填入標籤、付款方式與標記\n\n按下「試用常用付款」，僅在本次顯示面板\n\n在設定中將「新增付款輔助」設為「常用付款」，即可隨時顯示"
-          }
-        }
-      }
-    },
-    "record.duplicate.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重複していませんか？"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Possible Duplicate"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mögliches Duplikat"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "중복되지 않았나요?"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "是否重複？"
-          }
-        }
-      }
-    },
-    "record.duplicate.message" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "利用日と金額が同じ決済が%lld件あります"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld payment(s) with the same date and amount already exist"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Es gibt bereits %lld Zahlung(en) mit gleichem Datum und Betrag"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이용일과 금액이 같은 결제가 %lld건 있습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已有 %lld 筆日期與金額相同的付款"
-          }
-        }
-      }
-    },
-    "record.duplicate.confirm" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存する"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sichern"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "저장하기"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存"
-          }
-        }
-      }
-    },
-    "card.cancelled.confirm.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解約済みにしますか？"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mark as Closed?"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Als gekündigt markieren?"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "해지됨으로 표시할까요?"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "標記為已解約？"
-          }
-        }
-      }
-    },
-    "card.cancelled.confirm.message" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この決済手段を使っている明細があるので、削除せずに解約済みとして残します\n\n履歴はそのまま残り、新しい決済では選べなくなります"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Some payments use this method, so it will be kept as closed instead of deleted\n\nIts history stays as is, and it can no longer be chosen for new payments"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Es gibt Zahlungen mit dieser Methode, daher wird sie nicht gelöscht, sondern als gekündigt behalten\n\nDer Verlauf bleibt erhalten, für neue Zahlungen ist sie nicht mehr wählbar"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 결제 수단을 사용하는 결제가 있어 삭제하지 않고 해지됨으로 남깁니다\n\n내역은 그대로 남고, 새 결제에서는 선택할 수 없게 됩니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有付款使用此付款方式，因此不刪除，改為保留為已解約\n\n紀錄維持原樣，新增付款時將無法選擇"
-          }
-        }
-      }
-    },
-    "card.cancelled.confirm.action" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解約済みにする"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mark as Closed"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Als gekündigt markieren"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "해지됨으로 표시"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "標記為已解約"
-          }
-        }
-      }
-    },
-    "card.cancelled.reopen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解約を取り消す"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Undo Closed"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kündigung aufheben"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "해지 취소"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消解約"
-          }
-        }
-      }
-    },
-    "card.cancelled.badge" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解約済み"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Closed"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gekündigt"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "해지됨"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已解約"
-          }
-        }
-      }
-    },
-    "card.cancelled.delete.message" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この決済手段の明細%lld件もすべて削除します\n\n残したい場合は、先に設定からJSONファイルにエクスポートしてください\n\nこの操作は取り消せません"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All %lld payments that use this method will also be deleted\n\nTo keep them, export to a JSON file from Settings first\n\nThis action can't be undone"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auch alle %lld Zahlungen mit dieser Methode werden gelöscht\n\nUm sie zu behalten, exportiere sie vorher in den Einstellungen als JSON-Datei\n\nDiese Aktion kann nicht rückgängig gemacht werden"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 결제 수단의 결제 %lld건도 모두 삭제됩니다\n\n남기려면 먼저 설정에서 JSON 파일로 내보내세요\n\n이 작업은 되돌릴 수 없습니다"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用此付款方式的 %lld 筆付款也會全部刪除\n\n若要保留，請先在設定中匯出為 JSON 檔案\n\n此操作無法撤銷"
-          }
-        }
-      }
-    },
-    "tag.pickMode.multiple" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選んで決定"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select & Done"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wählen & Fertig"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "선택 후 결정"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選後確定"
-          }
-        }
-      }
-    },
-    "tag.pickMode.oneTap" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ワンタップ"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One Tap"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Tipp"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "원탭"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "單點"
           }
         }
       }

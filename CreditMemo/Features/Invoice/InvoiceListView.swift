@@ -325,6 +325,11 @@ struct InvoiceListView: View {
     /// 明細追加・編集を保存したとき、画面を「開き直す」ためのトリガー。
     /// 値を変えると `.id()` 経由でフォーム本体が破棄→再構築され、最新の SwiftData 状態が読み直される。
     @State private var reloadKey = UUID()
+    /// 未払の行から開いたとき、開いた時点ですでに済みだった明細（決済ID＋回）。末尾の1行にたたむ。
+    /// 開いた後に済みにした明細は含めないので、その場から消えない。nil は未計算
+    @State private var collapsedPaidPartKeys: Set<String>?
+    /// たたんだ済みの明細を広げている決済手段セクションの ID
+    @State private var expandedPaidSectionIDs: Set<String> = []
     /// 「まとめて変更」シートで対象とする決済手段セクションの ID
     @State private var bulkChangeCardID: String?
     /// 「まとめて変更」シートで選択中の日付
@@ -1109,6 +1114,40 @@ struct InvoiceListView: View {
             .fixedSize(horizontal: true, vertical: false)
     }
 
+    /// 明細編集でパーツが作り直されても同じ明細と分かるよう、決済ID＋回で識別する
+    private func collapseKey(for part: E6part) -> String {
+        "\(part.e3record?.id ?? part.id)#\(part.nPartNo)"
+    }
+
+    /// 開いた時点の済みの明細を記録する（済みの行から開いたとき・未払が無いときはたたまない）
+    private func captureCollapsedPaidParts() {
+        guard collapsedPaidPartKeys == nil else { return }
+        guard !displayIsPaid else {
+            collapsedPaidPartKeys = []
+            return
+        }
+        let parts = invoices.flatMap { filteredParts(in: $0) }
+        let paidParts = parts.filter { $0.e2invoice?.isPaid == true }
+        guard paidParts.count < parts.count else {
+            collapsedPaidPartKeys = []
+            return
+        }
+        collapsedPaidPartKeys = Set(paidParts.map(collapseKey(for:)))
+    }
+
+    /// セクション内でたたむ対象の明細
+    private func collapsedPaidParts(in section: InvoiceCardSection) -> [E6part] {
+        guard let keys = collapsedPaidPartKeys, !keys.isEmpty else { return [] }
+        return section.parts.filter { keys.contains(collapseKey(for: $0)) }
+    }
+
+    /// セクション内で表示する明細（たたんでいる済みの明細を除く）
+    private func visibleParts(in section: InvoiceCardSection) -> [E6part] {
+        guard !expandedPaidSectionIDs.contains(section.id),
+              let keys = collapsedPaidPartKeys, !keys.isEmpty else { return section.parts }
+        return section.parts.filter { !keys.contains(collapseKey(for: $0)) }
+    }
+
     private var cardSections: [InvoiceCardSection] {
         var buckets: [String: [E6part]] = [:]
         var titles: [String: String] = [:]
@@ -1514,7 +1553,7 @@ struct InvoiceListView: View {
                                 }
                             }
 
-                            ForEach(section.parts) { part in
+                            ForEach(visibleParts(in: section)) { part in
                                 PartRow(
                                     part: part,
                                     onTogglePaid: {
@@ -1582,7 +1621,25 @@ struct InvoiceListView: View {
                                 }
                             }
 
-                            // 明細が複数行のときのみ小計を表示する
+                            // 開く前から済みだった明細は末尾の1行にたたみ、押すと広げる
+                            let collapsedParts = collapsedPaidParts(in: section)
+                            if !collapsedParts.isEmpty {
+                                CollapsedPaidPartsRow(
+                                    count: collapsedParts.count,
+                                    amount: collapsedParts.reduce(.zero) { $0 + $1.nAmount },
+                                    isExpanded: expandedPaidSectionIDs.contains(section.id)
+                                ) {
+                                    withAnimation(.easeInOut(duration: 0.2)) {
+                                        if expandedPaidSectionIDs.contains(section.id) {
+                                            expandedPaidSectionIDs.remove(section.id)
+                                        } else {
+                                            expandedPaidSectionIDs.insert(section.id)
+                                        }
+                                    }
+                                }
+                            }
+
+                            // 明細が複数行のときのみ小計を表示する（たたんだ済みの明細も含めた合計）
                             if 1 < section.parts.count {
                                 HStack(spacing: 8) {
                                     // 変更可能（未払 + 解錠）な明細が 2 件以上ある時だけ「まとめて変更」を出す
@@ -1617,6 +1674,8 @@ struct InvoiceListView: View {
                 }
             }
             .modifier(ReconciliationTopMarginModifier(isEnabled: isReconciliationMode))
+            // 開いた時点の済みの明細を一度だけ記録する
+            .onAppear { captureCollapsedPaidParts() }
             // 保存後に reloadKey を更新すると、ここで識別が変わり List 全体が破棄→再構築される。
             // 結果として `cardSections`/`invoices` の計算が走り直し、追加された明細が見える。
             .id(reloadKey)
@@ -1984,6 +2043,44 @@ private struct InvoiceCardSection: Identifiable {
 
     var sumAmount: Decimal {
         parts.reduce(.zero) { $0 + $1.nAmount }
+    }
+}
+
+/// 開く前から済みだった明細をまとめた1行。押すと広げる／たたむ
+private struct CollapsedPaidPartsRow: View {
+    let count: Int
+    let amount: Decimal
+    let isExpanded: Bool
+    let onToggle: () -> Void
+    @Environment(\.badgeTheme) private var badgeTheme
+
+    var body: some View {
+        Button(action: onToggle) {
+            HStack(spacing: 8) {
+                Image(systemName: PaymentStatusSymbol.name(isPaid: true))
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                    .foregroundStyle(badgeTheme.bottomColor)
+                    .opacity(0.6)
+                Text("payment.section.paidAfterDebit")
+                    .foregroundStyle(badgeTheme.paidText)
+                Text("invoice.paidCollapsed.count \(count)")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 8)
+                Text(amount.currencyString())
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(badgeTheme.paidText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .rotationEffect(.degrees(isExpanded ? 90 : 0))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(isExpanded ? Text("invoice.paidCollapsed.collapse") : Text("invoice.paidCollapsed.expand"))
     }
 }
 
