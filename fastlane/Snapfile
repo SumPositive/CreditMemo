@@ -11,10 +11,11 @@
 # DialSplit（26.5）と違い、シミュレータの iOS ランタイム要件は緩い。
 # それでも devices([...]) の名前は `xcrun simctl list devices` に出る名前と一致必須。
 
-# iPhone 6.9" と iPad 13" の両方を撮る（4カット × 5言語 × 2デバイス）。
+# iPhone 6.9" と iPad 13" と iPhone Duo を撮る（4カット × 5言語 × 3デバイス）。
 devices([
   "iPhone 17 Pro Max",
-  "iPad Pro 13-inch (M5)"
+  "iPad Pro 13-inch (M5)",
+  "iPhone Duo"   # 外側画面（1398x2034）。Xcode 27.2 の iOS 27.2 ランタイムが必要
 ])
 
 # 片方だけ撮りたい場合はどちらかをコメントアウトする。

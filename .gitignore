@@ -109,5 +109,6 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/screenshots/screenshots.html
+fastlane/screenshots_store/
 fastlane/test_output
 

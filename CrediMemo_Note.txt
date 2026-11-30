@@ -2,9 +2,10 @@
 CrediMemo クレメモ
 - グローバル名は `Deferin`
 - 日本語名は `クレメモ`
-- コードは `GitLocal/CreditMemo` にある
-- 取扱説明の日本語版は `GitLocal/azukid.com/docs/jp/sumpo/CreditMemo/` にある
-- 取扱説明の英語版は `GitLocal/azukid.com/docs/en/sumpo/CreditMemo/` にある
+- Gitローカルリポジトリは `/Volumes/usb256/GitWork`にある
+- コードは `GitWork/CreditMemo` にある
+- 取扱説明の日本語版は `GitWork/azukid.com/docs/jp/sumpo/CreditMemo/` にある
+- 取扱説明の英語版は `GitWork/azukid.com/docs/en/sumpo/CreditMemo/` にある
 
 -----------------
 PayNote 1.2.4 から Swift6移植プロンプト
@@ -2128,7 +2129,7 @@ PayPayやRpayなどのチャージ系の残高や利用明細を参照するAPI�
 -----
 Deferin コードレビューして
 ------------------------------------------------
-Deferin 2.9.1 新機能と更新内容
+Deferin 2.9.1 更新内容
 - 新しい決済：保存時に日付と金額が重複する明細があれば確認を促すようになりました
 - 金額テンキーに決定ボタンを配置しました（閉じれば決定でしたが、あえて明示しました）
 - 決済手段を削除する場合、決済明細があれば「解約済み」にします。さらに「解約済み」を削除すると決済明細も全て削除します
@@ -2146,15 +2147,47 @@ cd /Users/sumpositive/GitLocal/CreditMemo
 fastlane screenshots 
 fastlane upload_screenshots 
 -----
-/ Deferin 2.9.1 公開中、公開アプリパネル、取扱説明を更新して
+11/4 Deferin 2.9.1 公開、公開アプリパネル、取扱説明を更新して
 ------------------------------------------------
 Codex: AppStore レビューを取得して集計分析する
 $app-store-review-summary
 -----
 
+Gitローカルリポジトリを`GitLocal`から`/Volumes/usb256/GitWork`に変更した
+スキル app-showcase の通り Deferin の取扱説明の前段と App Store スクショを作成したい
+App Store スクショを iPhone Duo にも対応したい
 
 
 
 ******************以下未実装
+
+照合モードでも明細のロックを操作できるようにしたい
+
+
+
+
+-----
+Deferin コードレビューして
+------------------------------------------------
+Deferin 2.9.2 更新内容
+- 
+
+-----
+ブラッシュアップして
+fastlane メタデータを更新して
+Deferin 2.9.2 準備中、README.mdの開発メモ、公開アプリパネル、取扱説明を更新して
+-----
+cd /Volumes/usb256/GitWork/CreditMemo
+fastlane upload_metadata 
+---
+cd /Volumes/usb256/GitWork/CreditMemo
+fastlane screenshots 
+fastlane upload_screenshots 
+-----
+/ Deferin 2.9.2 公開、公開アプリパネル、取扱説明を更新して
+------------------------------------------------
+Codex: AppStore レビューを取得して集計分析する
+$app-store-review-summary
+-----
 
 

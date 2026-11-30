@@ -102,3 +102,25 @@ fastlane screenshots_and_upload  # 撮影 → アップロードを一気に
 - 通貨や地域を画面に出す必要が出たら、DialSplit のように UITest で
   `-SNAPSHOT_CURRENCY_LOCALE` を渡す仕組みをアプリ側（DEBUG 限定フック）に足す。
   CreditMemo で必要になったら相談。
+
+---
+
+## App Store 用の合成画像（言葉と背景を付ける）
+
+撮影した画面（`fastlane/screenshots/`）に、場面ごとの見出し・説明・色付き背景を付けて
+`fastlane/screenshots_store/` に書き出します。**App Store へ送るのはこちら**です。
+
+- スクリプト: `Scripts/StoreScreenshots/compose.swift`（AppKit＋WebKit。追加ライブラリ不要）
+- レーン: `fastlane compose_screenshots`（合成だけ）。`fastlane screenshots` は撮影のあと自動で合成まで行う
+- 4場面 × 3機種（iPhone 17 Pro Max／iPad Pro 13-inch (M5)／iPhone Duo）× 5言語 = **60枚**
+  1. 引き落とし状況（03PaymentStatus）
+  2. 新しい決済（02NewPayment）
+  3. メニュー（01MainScreen。iPad は左の列を切り抜いて拡大）
+  4. 決済手段（04PayMethods）
+- 見た目は明細書風（クリーム色の紙・ちぎった明細・傾けた端末）。取説の前段も同じ見た目
+- 言葉は azukid.com の取扱説明の前段（`docs/*/sumpo/CreditMemo/creditmemo.html`）と同じ。変えるときは両方そろえる
+- iPhone Duo の画面写真がまだ無いときは、iPhone 17 Pro Max の画面で代用して「注意:」を出す
+- 文字が長くて端末が下がるときも「注意:」を出す。言葉を短くするか、`devices` の `textHeight` を見直す
+- `fastlane upload_screenshots` は `screenshots_store` が60枚そろっていないと止まる
+- iPhone Duo（APP_IPHONE_DUO）のアップロードには fastlane 2.241.1 以降が必要
+- 撮り直したら azukid.com で `python3 tools/creditmemo_shots.py` も実行する（取説の画像）
