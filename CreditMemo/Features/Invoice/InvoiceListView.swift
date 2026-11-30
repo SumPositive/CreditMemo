@@ -209,15 +209,13 @@ struct InvoiceListView: View {
     }
 
     private var currentDisplayAmount: Decimal {
-        // 保存後に同日同状態の追加分も合計へ反映する
-        let currentAmount = invoices
+        // 請求を1件も読めなかった時だけ、開いた時点の金額で代用する
+        let currentInvoices = invoices
+        guard !currentInvoices.isEmpty else { return displayAmount }
+        // 保存後に同日同状態の追加分も合計へ反映する。返金で相殺した0円もそのまま表示する
+        return currentInvoices
             .flatMap { filteredParts(in: $0) }
             .reduce(Decimal.zero) { $0 + $1.nAmount }
-        // タグ絞り込みでは0円の明細も正しい集計結果として扱う
-        if let scope = invoiceFilter?.scope, case .tag = scope {
-            return currentAmount
-        }
-        return currentAmount == .zero ? displayAmount : currentAmount
     }
 
     /// 請求合計の保存単位は、現在の手段または口座の絞り込みから決める
