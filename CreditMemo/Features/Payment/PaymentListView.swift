@@ -753,7 +753,8 @@ struct PaymentListView: View {
                     invoices: invoices,
                     detailPayment: payment,
                     invoiceFilter: detailFilter(
-                        fallback: payment.e8bank.map { .init(scope: .bank($0.id)) }
+                        // 口座未選択の行も、同じ日の他の口座の請求を混ぜない
+                        fallback: payment.e8bank.map { .init(scope: .bank($0.id)) } ?? .init(scope: .noBank)
                     ),
                     rowCardIDs: nil
                 )
@@ -777,7 +778,8 @@ struct PaymentListView: View {
                 isPaid: isPaid,
                 key: { invoice in "card-\(dayKey(invoice.date))-\(invoice.e1card?.id ?? "__no_card__")" },
                 title: { invoice in invoice.e1card?.zName ?? NSLocalizedString("payment.card.noSelection", comment: "") },
-                filter: { invoice in invoice.e1card.map { .init(scope: .card($0.id)) } },
+                // 決済手段未選択の行も、同じ日の他の手段の請求を混ぜない
+                filter: { invoice in invoice.e1card.map { .init(scope: .card($0.id)) } ?? .init(scope: .noCard) },
                 scopesRowByCard: true
             )
         }

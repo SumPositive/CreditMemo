@@ -12,6 +12,10 @@ struct InvoiceListFilter: Equatable {
         case card(String)  // E1card.id
         case bank(String)  // E8bank.id
         case tag(String)   // E5tag.id
+        /// 「決済手段未選択」の行。手段の無い請求だけ
+        case noCard
+        /// 「口座未選択」の行。口座の無い支払の請求だけ
+        case noBank
     }
     let scope: Scope
 }
@@ -146,14 +150,21 @@ struct InvoiceListView: View {
             } else {
                 rowScopedFetched = fetched
             }
+        } else if let cardIDs = rowCardIDs {
+            // 手段別の行から開いたときは、画面全体の口座絞り込みが渡されても行の手段だけに留める
+            rowScopedFetched = fetched.filter { cardIDs.contains($0.e1card?.id) }
         } else {
             rowScopedFetched = fetched
         }
         // 未払・済みの両方を表示する。明細を済みにしても一覧から消えず、その場で状態だけが変わる
         let dayInvoices = applyFilter(rowScopedFetched)
-        return dayInvoices.isEmpty
-            ? applyFilter(staticInvoices ?? payment?.e2invoices ?? [])
-            : dayInvoices
+        guard dayInvoices.isEmpty else { return dayInvoices }
+        // 取り直せなかった時は遷移元の請求で表示する（手段別の行なら行の手段だけ）
+        let fallback = staticInvoices ?? payment?.e2invoices ?? []
+        let rowScopedFallback = rowCardIDs.map { cardIDs in
+            fallback.filter { cardIDs.contains($0.e1card?.id) }
+        } ?? fallback
+        return applyFilter(rowScopedFallback)
     }
 
     /// 表示中の明細がすべて済みか。合計金額の色に使う（未払が1件でもあれば未払の色）
@@ -179,6 +190,10 @@ struct InvoiceListView: View {
                     part.e3record?.e5tags.contains { $0.id == tagID } == true
                 }
             }
+        case .noCard:
+            return invoices.filter { $0.e1card == nil }
+        case .noBank:
+            return invoices.filter { $0.e7payment?.e8bank == nil }
         }
     }
 
@@ -213,7 +228,7 @@ struct InvoiceListView: View {
             return .card(cardID)
         case .bank(let bankID):
             return .bank(bankID)
-        case .tag:
+        case .tag, .noCard, .noBank:
             return nil
         }
     }
