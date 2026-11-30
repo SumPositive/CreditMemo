@@ -1989,19 +1989,21 @@ struct RecordSummaryRow: View {
         guard let note = trailingNoteText else { return label }
         return label + Text("  " + note).foregroundColor(.secondary)
     }
-    /// 1行に収まるかの判定（ViewThatFits）はラベルだけで行い、メモはその残り幅に表示する
+    /// タグと同じ行に置けるかの判定（ViewThatFits）はラベルだけで行い、
+    /// ラベル＋メモは使える幅いっぱいに最大2行で表示する
     private var recordLabelLineView: some View {
-        Text(recordLabelText)
-            .font(.body)
-            .lineLimit(1)
-            .hidden()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .overlay(alignment: .leading) {
-                recordLabelLine
-                    .font(.body)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-            }
+        LabelMeasuredLayout {
+            // 理想幅の計測用（表示しない）
+            Text(recordLabelText)
+                .font(.body)
+                .lineLimit(1)
+                .hidden()
+            recordLabelLine
+                .font(.body)
+                .lineLimit(2)
+                .truncationMode(.tail)
+                .multilineTextAlignment(.leading)
+        }
     }
     private var recordLabelText: String {
         // ラベル未入力ならメモを、メモも無ければダッシュを表示する
@@ -2084,6 +2086,33 @@ struct RecordSummaryRow: View {
         .frame(minHeight: 48, alignment: .center)
         .padding(.vertical, 1)
         .contentShape(Rectangle())
+    }
+}
+
+/// 1つ目の子（ラベルだけ）の理想幅を自分の理想幅として返し、
+/// 2つ目の子（ラベル＋メモ）を提案された幅いっぱいに置く。
+/// メモの長さで ViewThatFits の選択（タグを同じ行に置くか）が変わらないようにする
+private struct LabelMeasuredLayout: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard subviews.count == 2 else { return .zero }
+        let width = resolvedWidth(proposal: proposal, measure: subviews[0])
+        let height = subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil)).height
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard subviews.count == 2 else { return }
+        let size = ProposedViewSize(width: bounds.width, height: nil)
+        subviews[0].place(at: bounds.origin, anchor: .topLeading, proposal: size)
+        subviews[1].place(at: bounds.origin, anchor: .topLeading, proposal: size)
+    }
+
+    /// 幅の提案が無い（理想幅を問われた）ときはラベルだけの幅、あればその幅いっぱいを使う
+    private func resolvedWidth(proposal: ProposedViewSize, measure: LayoutSubview) -> CGFloat {
+        if let width = proposal.width, width.isFinite {
+            return width
+        }
+        return measure.sizeThatFits(.unspecified).width
     }
 }
 
