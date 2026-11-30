@@ -1960,13 +1960,42 @@ struct RecordSummaryRow: View {
         // 次を作成済みの繰り返しはアイコンを出さない
         0 < record.nRepeat && !record.isRepeatDone
     }
-    /// ラベル未入力時に代わりに見せるメモ（空行を除いた最初の1行だけ）
-    private var fallbackNoteText: String? {
-        guard record.zName.isEmpty else { return nil }
-        return record.zNote
+    /// メモの最初の1行（空行を除く）
+    private var noteFirstLine: String? {
+        record.zNote
             .components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .first { !$0.isEmpty }
+    }
+    /// ラベル未入力時に代わりに見せるメモ
+    private var fallbackNoteText: String? {
+        guard record.zName.isEmpty else { return nil }
+        return noteFirstLine
+    }
+    /// ラベルの後ろに続けて見せるメモ（ラベル入力済みのときだけ）
+    private var trailingNoteText: String? {
+        guard !record.zName.isEmpty else { return nil }
+        return noteFirstLine
+    }
+    /// ラベル＋メモ1行目。メモは控えめな色で続け、入りきらなければ末尾を省略する
+    private var recordLabelLine: Text {
+        let label = Text(recordLabelText).foregroundColor(recordLabelColor)
+        guard let note = trailingNoteText else { return label }
+        return label + Text("  " + note).foregroundColor(.secondary)
+    }
+    /// 1行に収まるかの判定（ViewThatFits）はラベルだけで行い、メモはその残り幅に表示する
+    private var recordLabelLineView: some View {
+        Text(recordLabelText)
+            .font(.body)
+            .lineLimit(1)
+            .hidden()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay(alignment: .leading) {
+                recordLabelLine
+                    .font(.body)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+            }
     }
     private var recordLabelText: String {
         // ラベル未入力ならメモを、メモも無ければダッシュを表示する
@@ -1993,12 +2022,7 @@ struct RecordSummaryRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .top, spacing: 8) {
-                        Text(recordLabelText)
-                            .font(.body)
-                            .foregroundStyle(recordLabelColor)
-                            .lineLimit(1)
-                            .truncationMode(.tail)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        recordLabelLineView
                         if !categoryNames.isEmpty {
                             RecordCategorySingleLineView(names: categoryNames)
                                 // タグは自然幅で固定し、ラベルが残り幅を使い切れるようにする
@@ -2006,12 +2030,7 @@ struct RecordSummaryRow: View {
                         }
                     }
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(recordLabelText)
-                            .font(.body)
-                            .foregroundStyle(recordLabelColor)
-                            .lineLimit(1)
-                            .truncationMode(.tail)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        recordLabelLineView
                         if !categoryNames.isEmpty {
                             RecordCategoryLineView(names: categoryNames)
                                 .frame(maxWidth: .infinity, alignment: .leading)
