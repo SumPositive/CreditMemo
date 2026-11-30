@@ -14053,6 +14053,111 @@
         }
       }
     },
+    "settings.copyDate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum beim Kopieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date When Copying"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピー時の利用日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복사 시 사용일"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製時的使用日"
+          }
+        }
+      }
+    },
+    "settings.copyDate.source" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitkopieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy original"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピーする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본대로 복사"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沿用原日期"
+          }
+        }
+      }
+    },
+    "settings.copyDate.today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日にする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘로"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設為今天"
+          }
+        }
+      }
+    },
     "settings.docs" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15554,6 +15659,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "變更名稱與標籤膠囊的留白與間距\n\n文字大小不會改變\n\n選擇較小或最小，可一次顯示更多名稱與標籤\n\n若覺得不好點按，請改回一般"
+          }
+        }
+      }
+    },
+    "settings.help.copyDate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle das Datum, wenn du eine Zahlung per Wischen nach links kopierst\n\nHeute verwendet das heutige Datum, Mitkopieren übernimmt das Datum der ursprünglichen Zahlung\n\nDas Datum kannst du nach dem Kopieren im Bearbeitungsbildschirm weiterhin ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the date used when you swipe left to copy a payment\n\nToday uses today’s date; Copy original keeps the original payment’s date\n\nYou can still change the date on the edit screen after copying"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明細を左へスワイプしてコピーしたときの利用日を選べます\n\n「今日にする」は今日の日付、「コピーする」はコピー元と同じ日付になります\n\n日付はコピー後の編集画面でも変えられます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결제를 왼쪽으로 밀어 복사할 때의 사용일을 선택합니다\n\n‘오늘로’는 오늘 날짜, ‘원본대로 복사’는 원본과 같은 날짜가 됩니다\n\n날짜는 복사 후 편집 화면에서도 바꿀 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇向左滑動複製付款時的使用日\n\n「設為今天」使用今天的日期，「沿用原日期」則與原付款相同\n\n複製後仍可在編輯畫面變更日期"
           }
         }
       }

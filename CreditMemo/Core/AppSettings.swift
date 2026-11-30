@@ -26,6 +26,8 @@ enum AppStorageKey {
     static let enableVoiceInput  = "setting.enableVoiceInput"
     /// 音声入力の改善用に匿名診断を共有する
     static let shareVoiceInputDiagnostics = "setting.shareVoiceInputDiagnostics"
+    /// 明細をコピーしたときの利用日（今日にする／コピーする）。既定は今日にする
+    static let copyDateMode = "setting.copyDateMode"
     /// 「左へスワイプでコピー」のヒントを使用済みにしたか。コピーを1度でも行えば true
     static let copySwipeHintDone = "setting.copySwipeHintDone"
     /// 新しい決済画面「決済一覧からコピー（類似決済）」セクションの開閉状態を保持する。
@@ -381,6 +383,29 @@ enum AfterSaveAction: String, CaseIterable, Identifiable {
         case .continuous:  "settings.afterSave.continuous"
         case .sameDayCard: "settings.afterSave.sameDayCard"
         case .showHistory: "settings.afterSave.showHistory"
+        }
+    }
+}
+
+/// 明細をコピーしたときの利用日
+enum CopyDateMode: String, CaseIterable, Identifiable {
+    case today  = "today"   // 今日にする（既定・従来どおり）
+    case source = "source"  // コピー元と同じ日にする
+
+    var id: String { rawValue }
+
+    var localizedKey: String {
+        switch self {
+        case .today:  "settings.copyDate.today"
+        case .source: "settings.copyDate.source"
+        }
+    }
+
+    /// コピー元の利用日から、コピー後の利用日を決める
+    func useDate(copying source: Date) -> Date {
+        switch self {
+        case .today:  Date()
+        case .source: source
         }
     }
 }

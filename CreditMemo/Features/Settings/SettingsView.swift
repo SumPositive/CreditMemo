@@ -25,6 +25,7 @@ struct SettingsView: View {
     @AppStorage(AppStorageKey.autoOpenAmountPad) private var autoOpenAmountPad = true
     @AppStorage(AppStorageKey.newPaymentAssist)  private var newPaymentAssist: NewPaymentAssist = .frequent
     @AppStorage(AppStorageKey.enableTwoPayments) private var enableTwoPayments = false
+    @AppStorage(AppStorageKey.copyDateMode)      private var copyDateMode: CopyDateMode = .today
     @AppStorage(AppStorageKey.enableVoiceInput)  private var enableVoiceInput = true
     @AppStorage(AppStorageKey.shareVoiceInputDiagnostics) private var shareVoiceInputDiagnostics = false
     @AppStorage(AppStorageKey.shiftDueDateOffHoliday) private var shiftDueDateOffHoliday = true
@@ -335,6 +336,24 @@ struct SettingsView: View {
                         }
                     }
                     .zIndex(expandedDropdown == .afterSave ? 60 : 0)
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    AZAdaptiveControlRow {
+                        settingTitle("settings.copyDate", help: "settings.help.copyDate")
+                            .fixedSize(horizontal: false, vertical: true)
+                    } control: {
+                        AZDropdownPicker(
+                            options: CopyDateMode.allCases,
+                            selection: $copyDateMode,
+                            isExpanded: dropdownBinding(.copyDate),
+                            minWidth: 210,
+                            popoverDynamicTypeSize: dropdownDynamicTypeSize
+                        ) { mode in
+                            Text(LocalizedStringKey(mode.localizedKey))
+                        }
+                    }
+                    .zIndex(expandedDropdown == .copyDate ? 60 : 0)
                 }
 
                 // 引き落とし合計期間のプルダウンは「引き落とし状況」画面の絞り込み条件の右側に移動した
@@ -774,6 +793,7 @@ struct SettingsView: View {
 
 private enum SettingsDropdownKind {
     case afterSave
+    case copyDate
     case paymentWindow
     case launchAction
     case newPaymentAssist

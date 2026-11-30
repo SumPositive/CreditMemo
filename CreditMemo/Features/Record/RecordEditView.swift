@@ -389,6 +389,8 @@ struct RecordEditView: View {
     var onSavedRecord: ((E3record) -> Void)? = nil
     /// 親画面からコピー新規を開いた時、保存後に親まで戻す
     var forceDismissOnNewSave = false
+    /// `.addCopy` のとき、仮明細で決めた利用日（設定「コピー時の利用日」）。nil は今日
+    var presetUseDate: Date? = nil
     /// `.addNew` のとき、開いた時点で初期選択しておきたい決済手段
     /// 決済手段一覧の右スワイプ「新しい決済」から開く場合などに使う
     var presetCard: E1card? = nil
@@ -2830,7 +2832,8 @@ private var isValid: Bool {
             }
             draftDateUse = dateUse
         case .addCopy(let source):
-            // 日付は今日のまま、それ以外は元レコードからコピーする
+            // 利用日は仮明細で決めた日（設定により今日かコピー元の日）、それ以外は元レコードからコピーする
+            if let presetUseDate { dateUse = presetUseDate }
             draftDateUse = dateUse
             zName        = source.zName
             zNote        = source.zNote

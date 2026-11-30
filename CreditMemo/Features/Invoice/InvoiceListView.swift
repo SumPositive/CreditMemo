@@ -305,6 +305,7 @@ struct InvoiceListView: View {
     @AppStorage(AppStorageKey.userLevel) private var userLevel: UserLevel = .beginner
     @AppStorage(AppStorageKey.fontScale) private var fontScale: FontScale = .system
     @AppStorage(AppStorageKey.copySwipeHintDone) private var copySwipeHintDone = false
+    @AppStorage(AppStorageKey.copyDateMode) private var copyDateMode: CopyDateMode = .today
     @State private var editRecord: E3record?
     /// スワイプの削除で確認中の明細
     @State private var pendingDeleteRecord: E3record?
@@ -448,6 +449,7 @@ struct InvoiceListView: View {
         guard let source = part.e3record else { return }
         let draft = InvoiceDraftCopy(
             source: source,
+            useDate: copyDateMode.useDate(copying: source.dateUse),
             dueDate: displayDate,
             isPaid: displayIsPaid
         )
@@ -1875,6 +1877,7 @@ struct InvoiceListView: View {
                         savedCopyRecordID = saved.id
                     },
                     forceDismissOnNewSave: true,
+                    presetUseDate: draft.useDate,
                     presetDueDate: draft.dueDate,
                     presetIsPaid: draft.isPaid
                 )
@@ -1913,8 +1916,8 @@ private struct InvoiceDraftPayment: Identifiable {
 struct InvoiceDraftCopy: Identifiable, Equatable {
     let id = UUID()
     let source: E3record
-    /// 保存される利用日（仮明細表示用）。デフォルトは作成時の当日
-    let useDate: Date = Date()
+    /// 保存される利用日。設定「コピー時の利用日」で今日かコピー元の日になる
+    let useDate: Date
     let dueDate: Date
     let isPaid: Bool
 

@@ -172,6 +172,7 @@ struct RecordListView: View {
     @AppStorage(AppStorageKey.userLevel) private var userLevel: UserLevel = .beginner
     @AppStorage(AppStorageKey.fontScale) private var fontScale: FontScale = .system
     @AppStorage(AppStorageKey.copySwipeHintDone) private var copySwipeHintDone = false
+    @AppStorage(AppStorageKey.copyDateMode) private var copyDateMode: CopyDateMode = .today
 
     // 一覧の絞り込み・並び順は、シングルトン経由でアプリ起動中だけ保持する。
     // （永続化は行わず、メモリ上で前回値を引き継ぐ）
@@ -577,7 +578,8 @@ struct RecordListView: View {
                         onSavedRecord: { saved in
                             savedCopyRecordID = saved.id
                         },
-                        forceDismissOnNewSave: true
+                        forceDismissOnNewSave: true,
+                        presetUseDate: draft.dateUse
                     )
                 }
             }
@@ -977,7 +979,10 @@ struct RecordListView: View {
 
     /// 一覧上で選んだ明細を、保存前のコピー仮明細として先頭に追加する
     private func addDraftCopy(from source: E3record) {
-        draftCopies.insert(RecordDraftCopy(source: source), at: 0)
+        draftCopies.insert(
+            RecordDraftCopy(source: source, dateUse: copyDateMode.useDate(copying: source.dateUse)),
+            at: 0
+        )
         // 一度でもコピーしたらヒントは隠す
         copySwipeHintDone = true
     }
@@ -1828,7 +1833,8 @@ private struct RecordFullTextFilterSheet: View {
 private struct RecordDraftCopy: Identifiable {
     let id = UUID()
     let source: E3record
-    let dateUse = Date()
+    /// 保存される利用日。設定「コピー時の利用日」で今日かコピー元の日になる
+    let dateUse: Date
 }
 
 /// 決済一覧から開く編集シートの種類
@@ -1854,7 +1860,7 @@ private struct RecordDraftCopyRow: View {
     var body: some View {
         // 引き落とし明細の PartRow と同じ「（仮明細）タップして編集」レイアウトに揃える：
         // 本体セルを上に置き、その下に独立した行として右寄せで案内文（2行）を表示する
-        // 金額は元明細の値を表示し（コピー）、日付だけ今日に置き換える
+        // 金額は元明細の値を表示し（コピー）、日付は設定に従って今日またはコピー元の日にする
         VStack(alignment: .trailing, spacing: 4) {
             Button(action: onEdit) {
                 RecordSummaryRow(
