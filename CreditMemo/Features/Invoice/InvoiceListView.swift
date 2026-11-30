@@ -109,7 +109,6 @@ struct InvoiceListView: View {
     /// `init(payment:)` の場合は nil で、ライブの `payment.e2invoices` を参照する。
     private let staticInvoices: [E2invoice]?
     private let displayDate: Date
-    private let displayAmount: Decimal
     private let displayIsPaid: Bool
     private let showsBankHeader: Bool
     /// 引き落とし状況からのフィルタ。nil の時は絞り込まない
@@ -209,11 +208,10 @@ struct InvoiceListView: View {
     }
 
     private var currentDisplayAmount: Decimal {
-        // 請求を1件も読めなかった時だけ、開いた時点の金額で代用する
-        let currentInvoices = invoices
-        guard !currentInvoices.isEmpty else { return displayAmount }
-        // 保存後に同日同状態の追加分も合計へ反映する。返金で相殺した0円もそのまま表示する
-        return currentInvoices
+        // 保存後に同日同状態の追加分も合計へ反映する。
+        // 取得に失敗した時は `invoices` が遷移元の請求で代用するので、ここで空になるのは対象0件の時だけ。
+        // 対象0件（タグを外した等）や返金で相殺した時も、0円をそのまま表示する
+        invoices
             .flatMap { filteredParts(in: $0) }
             .reduce(Decimal.zero) { $0 + $1.nAmount }
     }
@@ -386,7 +384,6 @@ struct InvoiceListView: View {
         // payment 経由ではライブな e2invoices を参照するため、スナップショットは保持しない
         self.staticInvoices = nil
         self.displayDate = payment.date
-        self.displayAmount = payment.sumAmount
         self.displayIsPaid = payment.isPaid
         self.showsBankHeader = true
         self.invoiceFilter = filter
@@ -398,7 +395,6 @@ struct InvoiceListView: View {
         self._openedBank = State(initialValue: displayItem.detailPayment?.e8bank)
         self.staticInvoices = displayItem.invoices
         self.displayDate = displayItem.date
-        self.displayAmount = displayItem.amount
         self.displayIsPaid = displayItem.isPaid
         self.showsBankHeader = false
         self.invoiceFilter = filter
