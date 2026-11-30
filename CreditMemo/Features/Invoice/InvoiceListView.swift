@@ -1409,12 +1409,16 @@ struct InvoiceListView: View {
                         candidateColor: candidateColor,
                         isProvisional: reconciliationDueDates[part.id] != nil,
                         canMove: canStageReconciliationMove(part),
+                        // 仮移動中の明細は、確定時にロックが付け直されるため切り替えさせない
+                        canToggleLock: reconciliationDueDates[part.id] == nil,
                         onEdit: {
                             if let record = part.e3record {
                                 editReconciliationRecord(record)
                             }
                         },
-                        onToggleDueDate: { toggleReconciliationDueDate(part) }
+                        onToggleDueDate: { toggleReconciliationDueDate(part) },
+                        // 通常表示と同じく、ロックはその場で保存データへ反映する
+                        onToggleLock: { toggleCheck(part) }
                     )
                 case .draft(let draft):
                     ReconciliationDraftRow(
@@ -2807,8 +2811,10 @@ private struct ReconciliationPartRow: View {
     let candidateColor: Color
     let isProvisional: Bool
     let canMove: Bool
+    let canToggleLock: Bool
     let onEdit: () -> Void
     let onToggleDueDate: () -> Void
+    let onToggleLock: () -> Void
     @Environment(\.badgeTheme) private var badgeTheme
 
     private var record: E3record? { part.e3record }
@@ -2828,13 +2834,15 @@ private struct ReconciliationPartRow: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    // ロック中であることを通常画面と同じ鍵で示す（照合中は表示だけで切り替えない）
-                    if part.isChecked {
-                        PartLockIcon(isLocked: true)
-                            // 押せないことが分かるよう薄く表示する
-                            .opacity(0.4)
-                            .accessibilityLabel(Text("invoice.reconciliation.locked"))
+                    // 確定ロック（通常画面と同じ鍵で ON/OFF）
+                    Button(action: onToggleLock) {
+                        PartLockIcon(isLocked: part.isChecked)
                     }
+                    .buttonStyle(.plain)
+                    .disabled(!canToggleLock)
+                    // 仮移動中で押せないことが分かるよう薄く表示する
+                    .opacity(canToggleLock ? 1 : 0.4)
+                    .accessibilityLabel(part.isChecked ? Text("invoice.reconciliation.locked") : Text("invoice.reconciliation.unlocked"))
                 }
 
                 HStack(spacing: 6) {
