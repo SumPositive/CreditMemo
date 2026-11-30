@@ -1154,15 +1154,20 @@ struct InvoiceListView: View {
 
     /// セクション内でたたむ対象の明細
     private func collapsedPaidParts(in section: InvoiceCardSection) -> [E6part] {
-        guard let keys = collapsedPaidPartKeys, !keys.isEmpty else { return [] }
-        return section.parts.filter { keys.contains(collapseKey(for: $0)) }
+        section.parts.filter(isCollapsedPaid)
+    }
+
+    /// 開いた時点で済みだった明細のうち、今も済みのものだけをたたむ。
+    /// 広げて未払に戻した明細は、たたんでも隠さず件数・金額にも含めない
+    private func isCollapsedPaid(_ part: E6part) -> Bool {
+        guard let keys = collapsedPaidPartKeys, !keys.isEmpty else { return false }
+        return part.e2invoice?.isPaid == true && keys.contains(collapseKey(for: part))
     }
 
     /// セクション内で表示する明細（たたんでいる済みの明細を除く）
     private func visibleParts(in section: InvoiceCardSection) -> [E6part] {
-        guard !expandedPaidSectionIDs.contains(section.id),
-              let keys = collapsedPaidPartKeys, !keys.isEmpty else { return section.parts }
-        return section.parts.filter { !keys.contains(collapseKey(for: $0)) }
+        guard !expandedPaidSectionIDs.contains(section.id) else { return section.parts }
+        return section.parts.filter { !isCollapsedPaid($0) }
     }
 
     private var cardSections: [InvoiceCardSection] {
