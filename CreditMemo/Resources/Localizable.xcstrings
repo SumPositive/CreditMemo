@@ -10137,31 +10137,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Label (Geschäft, Zweck usw.)"
+            "value" : "Empfänger (Geschäft, Dienst usw.)"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Label (store, purpose, etc.)"
+            "value" : "Payee (store, service, etc.)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ラベル（店名・使途など）"
+            "value" : "利用先（店名・サービスなど）"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라벨(상점·용도 등)"
+            "value" : "사용처(상점·서비스 등)"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "標籤（店名、用途等）"
+            "value" : "商家（店名、服務等）"
           }
         }
       }
@@ -10312,31 +10312,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Findet Zahlungen, deren Notizen, Labels, Tags oder Beträge den eingegebenen Text enthalten\n\nGroß- und Kleinschreibung, Voll- und Halbbreite, Akzente sowie Hiragana und Katakana werden gleich behandelt\n\nWörter ab 4 Zeichen werden auch mit 1–2 abweichenden oder fehlenden Zeichen gefunden\n\nZahlen finden Beträge, die diese Ziffern enthalten, und Beträge innerhalb von 10 % der Zahl\n\nMit Leerzeichen getrennte Wörter finden nur Zahlungen, die auf alle zutreffen"
+            "value" : "Findet Zahlungen, deren Notizen, Empfänger, Tags oder Beträge den eingegebenen Text enthalten\n\nGroß- und Kleinschreibung, Voll- und Halbbreite, Akzente sowie Hiragana und Katakana werden gleich behandelt\n\nWörter ab 4 Zeichen werden auch mit 1–2 abweichenden oder fehlenden Zeichen gefunden\n\nZahlen finden Beträge, die diese Ziffern enthalten, und Beträge innerhalb von 10 % der Zahl\n\nMit Leerzeichen getrennte Wörter finden nur Zahlungen, die auf alle zutreffen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finds payments whose notes, labels, tags, or amounts contain what you enter\n\nUppercase and lowercase, full-width and half-width, accents, and hiragana and katakana are treated the same\n\nWords of 4 or more characters also match with 1–2 characters different or missing\n\nNumbers match amounts containing those digits, and amounts within 10% of the number\n\nSeparate words with spaces to find payments that match all of them"
+            "value" : "Finds payments whose notes, payees, tags, or amounts contain what you enter\n\nUppercase and lowercase, full-width and half-width, accents, and hiragana and katakana are treated the same\n\nWords of 4 or more characters also match with 1–2 characters different or missing\n\nNumbers match amounts containing those digits, and amounts within 10% of the number\n\nSeparate words with spaces to find payments that match all of them"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "メモ・ラベル・タグ・金額から、入力した文字を含む決済を探します\n\nひらがなとカタカナ、全角と半角、大文字と小文字、濁点の有無は区別しません\n\n4文字以上の語は、1〜2文字の違いや抜けがあっても近いものとして見つけます\n\n数字を入れると、その数字を含む金額と、前後10%以内の金額も見つけます\n\n空白で区切ると、すべての語に当てはまる決済だけを探します"
+            "value" : "メモ・利用先・タグ・金額から、入力した文字を含む決済を探します\n\nひらがなとカタカナ、全角と半角、大文字と小文字、濁点の有無は区別しません\n\n4文字以上の語は、1〜2文字の違いや抜けがあっても近いものとして見つけます\n\n数字を入れると、その数字を含む金額と、前後10%以内の金額も見つけます\n\n空白で区切ると、すべての語に当てはまる決済だけを探します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "메모·라벨·태그·금액에서 입력한 글자를 포함하는 결제를 찾습니다\n\n히라가나와 가타카나, 전각과 반각, 대문자와 소문자, 탁점 유무는 구별하지 않습니다\n\n4글자 이상의 단어는 1~2글자가 다르거나 빠져 있어도 가까운 것으로 찾습니다\n\n숫자를 입력하면 그 숫자를 포함하는 금액과 앞뒤 10% 이내의 금액도 찾습니다\n\n공백으로 구분하면 모든 단어에 해당하는 결제만 찾습니다"
+            "value" : "메모·사용처·태그·금액에서 입력한 글자를 포함하는 결제를 찾습니다\n\n히라가나와 가타카나, 전각과 반각, 대문자와 소문자, 탁점 유무는 구별하지 않습니다\n\n4글자 이상의 단어는 1~2글자가 다르거나 빠져 있어도 가까운 것으로 찾습니다\n\n숫자를 입력하면 그 숫자를 포함하는 금액과 앞뒤 10% 이내의 금액도 찾습니다\n\n공백으로 구분하면 모든 단어에 해당하는 결제만 찾습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從備註、名稱、標籤、金額中，找出包含輸入文字的付款\n\n不區分平假名與片假名、全形與半形、大小寫及濁音符號\n\n4 個字以上的詞，即使有 1～2 個字不同或缺漏，也會視為相近而找出\n\n輸入數字時，會找出包含該數字的金額，以及前後 10% 以內的金額\n\n以空白分隔時，只找出符合所有詞的付款"
+            "value" : "從備註、商家、標籤、金額中，找出包含輸入文字的付款\n\n不區分平假名與片假名、全形與半形、大小寫及濁音符號\n\n4 個字以上的詞，即使有 1～2 個字不同或缺漏，也會視為相近而找出\n\n輸入數字時，會找出包含該數字的金額，以及前後 10% 以內的金額\n\n以空白分隔時，只找出符合所有詞的付款"
           }
         }
       }
@@ -10347,31 +10347,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notizen, Labels, Tags, Beträge durchsuchen"
+            "value" : "Notizen, Empfänger, Tags, Beträge durchsuchen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search notes, labels, tags, amounts"
+            "value" : "Search notes, payees, tags, amounts"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "メモ・ラベル・タグ・金額から探す"
+            "value" : "メモ・利用先・タグ・金額から探す"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "메모·라벨·태그·금액에서 찾기"
+            "value" : "메모·사용처·태그·금액에서 찾기"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從備註、名稱、標籤、金額搜尋"
+            "value" : "從備註、商家、標籤、金額搜尋"
           }
         }
       }
@@ -10417,31 +10417,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Label"
+            "value" : "Empfänger"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Label"
+            "value" : "Payee"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ラベル"
+            "value" : "利用先"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라벨"
+            "value" : "사용처"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "名稱"
+            "value" : "商家"
           }
         }
       }
@@ -10452,31 +10452,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Labels suchen"
+            "value" : "Empfänger suchen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search labels"
+            "value" : "Search payees"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ラベルを検索"
+            "value" : "利用先を検索"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라벨 검색"
+            "value" : "사용처 검색"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜尋名稱"
+            "value" : "搜尋商家"
           }
         }
       }
@@ -10594,31 +10594,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vorschläge aus Ihren meistgenutzten Zahlungen\n\nTippen Sie auf eine Schaltfläche, um Label, Zahlungsmittel und Tags auf einmal einzutragen\n\nErneut tippen hebt die Auswahl auf\n\nGeben Sie oben ein Label ein, um auch frühere Labels zu finden, die nicht in der Liste stehen\n\nWird keines gefunden, übernehmen Sie es mit „Hinzufügen“ als neues Label\n\nSie können auch ohne Label speichern; Abbuchungsberechnung und Summen sind davon nicht betroffen\n\nZiehen Sie den Griff unten, um die Höhe zu ändern\n\nÜber das Zahnrad unten links ändern Sie Zeitraum, Betragsanzeige und Sortierung\n\nSie können diese Eingabehilfe in den Einstellungen auf „Keine“ oder das bisherige „Aus Zahlungsliste kopieren“ umstellen"
+            "value" : "Vorschläge aus Ihren meistgenutzten Zahlungen\n\nTippen Sie auf eine Schaltfläche, um Empfänger, Zahlungsmittel und Tags auf einmal einzutragen\n\nErneut tippen hebt die Auswahl auf\n\nGeben Sie oben einen Empfänger ein, um auch frühere Empfänger zu finden, die nicht in der Liste stehen\n\nWird keines gefunden, übernehmen Sie es mit „Hinzufügen“ als neuen Empfänger\n\nSie können auch ohne Empfänger speichern; Abbuchungsberechnung und Summen sind davon nicht betroffen\n\nZiehen Sie den Griff unten, um die Höhe zu ändern\n\nÜber das Zahnrad unten links ändern Sie Zeitraum, Betragsanzeige und Sortierung\n\nSie können diese Eingabehilfe in den Einstellungen auf „Keine“ oder das bisherige „Aus Zahlungsliste kopieren“ umstellen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suggestions from your most-used payments\n\nTap a button to fill in the label, payment method, and tags at once\n\nTap it again to clear\n\nType a label in the field above to search past labels, including ones not shown in the list\n\nIf none is found, tap Add to use it as a new label\n\nYou can save without a label, and it does not affect debit calculations or totals\n\nDrag the handle below to change the height\n\nUse the gear at the lower left to change the period, amount display, and sort order\n\nYou can switch this input aid to None or the classic Copy from Payment List in Settings"
+            "value" : "Suggestions from your most-used payments\n\nTap a button to fill in the payee, payment method, and tags at once\n\nTap it again to clear\n\nType a payee in the field above to search past payees, including ones not shown in the list\n\nIf none is found, tap Add to use it as a new payee\n\nYou can save without a payee, and it does not affect debit calculations or totals\n\nDrag the handle below to change the height\n\nUse the gear at the lower left to change the period, amount display, and sort order\n\nYou can switch this input aid to None or the classic Copy from Payment List in Settings"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最近のよく使う決済から候補を表示します\n\nボタンをタップすると、ラベル・決済手段・タグがまとめて入ります\n\nもう一度タップすると解除します\n\n上の欄にラベルを入れると、一覧に無い過去のラベルも探せます\n\n見つからなければ「追加」でそのまま新しいラベルになります\n\nラベルは未定のままでも保存でき、引き落としの計算や集計に支障はありません\n\n下のハンドルを上下にドラッグすると高さを変えられます\n\n達人モードでは、表示条件と抽出条件を調整できます\n\nこの入力補助は設定で「なし」や従来の「決済一覧からコピー」に切り替えできます"
+            "value" : "最近のよく使う決済から候補を表示します\n\nボタンをタップすると、利用先・決済手段・タグがまとめて入ります\n\nもう一度タップすると解除します\n\n上の欄に利用先を入れると、一覧に無い過去の利用先も探せます\n\n見つからなければ「追加」でそのまま新しい利用先になります\n\n利用先は未定のままでも保存でき、引き落としの計算や集計に支障はありません\n\n下のハンドルを上下にドラッグすると高さを変えられます\n\n達人モードでは、表示条件と抽出条件を調整できます\n\nこの入力補助は設定で「なし」や従来の「決済一覧からコピー」に切り替えできます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "최근 자주 쓴 결제에서 후보를 표시합니다\n\n버튼을 누르면 라벨·결제 수단·태그가 한 번에 입력됩니다\n\n다시 누르면 해제됩니다\n\n위 입력란에 라벨을 입력하면 목록에 없는 과거 라벨도 찾을 수 있습니다\n\n찾지 못하면 ‘추가’로 그대로 새 라벨이 됩니다\n\n라벨을 정하지 않아도 저장할 수 있으며, 출금 계산이나 합계에는 지장이 없습니다\n\n아래 핸들을 위아래로 드래그하면 높이를 바꿀 수 있습니다\n\n왼쪽 아래 톱니바퀴로 추출 기간·금액 표시·정렬 순서를 바꿀 수 있습니다\n\n이 입력 보조는 설정에서 ‘없음’이나 기존 ‘결제 목록에서 복사’로 전환할 수 있습니다"
+            "value" : "최근 자주 쓴 결제에서 후보를 표시합니다\n\n버튼을 누르면 사용처·결제 수단·태그가 한 번에 입력됩니다\n\n다시 누르면 해제됩니다\n\n위 입력란에 사용처를 입력하면 목록에 없는 과거 사용처도 찾을 수 있습니다\n\n찾지 못하면 ‘추가’로 그대로 새 사용처가 됩니다\n\n사용처를 정하지 않아도 저장할 수 있으며, 출금 계산이나 합계에는 지장이 없습니다\n\n아래 핸들을 위아래로 드래그하면 높이를 바꿀 수 있습니다\n\n왼쪽 아래 톱니바퀴로 추출 기간·금액 표시·정렬 순서를 바꿀 수 있습니다\n\n이 입력 보조는 설정에서 ‘없음’이나 기존 ‘결제 목록에서 복사’로 전환할 수 있습니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顯示常用付款的建議\n\n點一下按鈕即可一次填入標籤、付款方式與標記\n\n再點一下可取消\n\n在上方欄位輸入標籤，也能找到清單中沒有的過去標籤\n\n找不到時，點「新增」即可直接作為新標籤\n\n未設定標籤也能儲存，不影響扣款計算與合計\n\n拖曳下方的把手可調整高度\n\n用左下角的齒輪可變更擷取期間、金額顯示與顯示順序\n\n可在設定中將此輸入輔助切換為「無」或原本的「從付款清單複製」"
+            "value" : "顯示常用付款的建議\n\n點一下按鈕即可一次填入商家、付款方式與標籤\n\n再點一下可取消\n\n在上方欄位輸入商家，也能找到清單中沒有的過去商家\n\n找不到時，點「新增」即可直接作為新的商家\n\n未設定商家也能儲存，不影響扣款計算與合計\n\n拖曳下方的把手可調整高度\n\n用左下角的齒輪可變更擷取期間、金額顯示與顯示順序\n\n可在設定中將此輸入輔助切換為「無」或原本的「從付款清單複製」"
           }
         }
       }
@@ -10700,31 +10700,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Häufige Zahlungen · Label"
+            "value" : "Häufige Zahlungen · Empfänger"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Frequent Payments · Label"
+            "value" : "Frequent Payments · Payee"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "よくある決済・ラベル"
+            "value" : "よくある決済・利用先"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "자주 쓰는 결제·라벨"
+            "value" : "자주 쓰는 결제·사용처"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "常用付款・標籤"
+            "value" : "常用付款・商家"
           }
         }
       }
@@ -10741,25 +10741,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "These options apply to the Frequent Payments chips on this screen. The Label period is also used for Voice input suggestions."
+            "value" : "These options apply to the Frequent Payments chips on this screen. The Payee period is also used for Voice input suggestions."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この設定はこの画面の「よくある決済」カプセルに効きます。ラベル抽出期間は音声入力の候補にも使われます。"
+            "value" : "この設定はこの画面の「よくある決済」カプセルに効きます。利用先の抽出期間は音声入力の候補にも使われます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 설정은 이 화면의 ‘자주 쓰는 결제’ 칩에 적용됩니다. 라벨 추출 기간은 음성 입력 후보에도 사용됩니다."
+            "value" : "이 설정은 이 화면의 ‘자주 쓰는 결제’ 칩에 적용됩니다. 사용처 추출 기간은 음성 입력 후보에도 사용됩니다."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此設定套用於本畫面的「常用付款」膠囊。標籤擷取期間也會用於語音輸入的候選。"
+            "value" : "此設定套用於本畫面的「常用付款」膠囊。商家擷取期間也會用於語音輸入的候選。"
           }
         }
       }
@@ -10840,31 +10840,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein Bereich, um Ihre meistgenutzten Zahlungen schnell per Tippen einzugeben\n\nTippen Sie auf eine Schaltfläche, um Label, Zahlungsmittel und Tags auf einmal einzutragen\n\nTippen Sie auf „Häufige Zahlungen ausprobieren“, um den Bereich nur dieses Mal anzuzeigen\n\nStellen Sie in den Einstellungen „Eingabehilfe für neue Zahlung“ auf „Häufige Zahlungen“, um ihn immer anzuzeigen"
+            "value" : "Ein Bereich, um Ihre meistgenutzten Zahlungen schnell per Tippen einzugeben\n\nTippen Sie auf eine Schaltfläche, um Empfänger, Zahlungsmittel und Tags auf einmal einzutragen\n\nTippen Sie auf „Häufige Zahlungen ausprobieren“, um den Bereich nur dieses Mal anzuzeigen\n\nStellen Sie in den Einstellungen „Eingabehilfe für neue Zahlung“ auf „Häufige Zahlungen“, um ihn immer anzuzeigen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A panel for entering your most-used payments quickly with a tap\n\nTap a button to fill in the label, payment method, and tags at once\n\nTap “Try Frequent Payments” to show the panel just this time\n\nSet “New Payment Assist” to “Frequent Payments” in Settings to always show it"
+            "value" : "A panel for entering your most-used payments quickly with a tap\n\nTap a button to fill in the payee, payment method, and tags at once\n\nTap “Try Frequent Payments” to show the panel just this time\n\nSet “New Payment Assist” to “Frequent Payments” in Settings to always show it"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "よく使う決済をボタンで素早く入力できるパネルです\n\nボタンをタップすると、ラベル・決済手段・タグがまとめて入ります\n\n「よくある決済を使ってみる」を押すと、今回だけパネルを表示します\n\n設定の「新しい決済の補助」を「よくある決済」にすると、常時表示されるようになります"
+            "value" : "よく使う決済をボタンで素早く入力できるパネルです\n\nボタンをタップすると、利用先・決済手段・タグがまとめて入ります\n\n「よくある決済を使ってみる」を押すと、今回だけパネルを表示します\n\n設定の「新しい決済の補助」を「よくある決済」にすると、常時表示されるようになります"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "자주 쓰는 결제를 버튼으로 빠르게 입력할 수 있는 패널입니다\n\n버튼을 누르면 라벨·결제 수단·태그가 한 번에 입력됩니다\n\n「자주 쓰는 결제 사용해 보기」를 누르면 이번에만 패널을 표시합니다\n\n설정의 「새 결제 입력 보조」를 「자주 쓰는 결제」로 하면 항상 표시됩니다"
+            "value" : "자주 쓰는 결제를 버튼으로 빠르게 입력할 수 있는 패널입니다\n\n버튼을 누르면 사용처·결제 수단·태그가 한 번에 입력됩니다\n\n「자주 쓰는 결제 사용해 보기」를 누르면 이번에만 패널을 표시합니다\n\n설정의 「새 결제 입력 보조」를 「자주 쓰는 결제」로 하면 항상 표시됩니다"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可用按鈕快速輸入常用付款的面板\n\n點一下按鈕即可一次填入標籤、付款方式與標記\n\n按下「試用常用付款」，僅在本次顯示面板\n\n在設定中將「新增付款輔助」設為「常用付款」，即可隨時顯示"
+            "value" : "可用按鈕快速輸入常用付款的面板\n\n點一下按鈕即可一次填入商家、付款方式與標籤\n\n按下「試用常用付款」，僅在本次顯示面板\n\n在設定中將「新增付款輔助」設為「常用付款」，即可隨時顯示"
           }
         }
       }
@@ -13709,31 +13709,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abstände von Labels & Tags"
+            "value" : "Abstände von Empfängern & Tags"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Label & Tag Spacing"
+            "value" : "Payee & Tag Spacing"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ラベルとタグの余白"
+            "value" : "利用先とタグの余白"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라벨과 태그 여백"
+            "value" : "사용처와 태그 여백"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "名稱與標籤的間距"
+            "value" : "商家與標籤的間距"
           }
         }
       }
@@ -14619,31 +14619,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anordnung der Bezeichnungen"
+            "value" : "Anordnung der Empfänger"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Label Layout"
+            "value" : "Payee Layout"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ラベル一覧の並べ方"
+            "value" : "利用先一覧の並べ方"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라벨 목록의 배치"
+            "value" : "사용처 목록의 배치"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "標籤的排列方式"
+            "value" : "商家的排列方式"
           }
         }
       }
@@ -15150,25 +15150,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Label period"
+            "value" : "Payee period"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ラベル抽出期間"
+            "value" : "利用先の抽出期間"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라벨 추출 기간"
+            "value" : "사용처 추출 기간"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "標籤擷取期間"
+            "value" : "商家擷取期間"
           }
         }
       }
@@ -15634,31 +15634,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ändert Innenabstand und Abstände der Label- und Tag-Kapseln\n\nDie Schriftgröße bleibt gleich\n\nMit Kompakt oder Minimal siehst du mehr Labels und Tags auf einmal\n\nWenn sie sich schwer antippen lassen, wechsle zurück zu Normal"
+            "value" : "Ändert Innenabstand und Abstände der Empfänger- und Tag-Kapseln\n\nDie Schriftgröße bleibt gleich\n\nMit Kompakt oder Minimal siehst du mehr Empfänger und Tags auf einmal\n\nWenn sie sich schwer antippen lassen, wechsle zurück zu Normal"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Changes the padding and spacing of label and tag capsules\n\nThe text size stays the same\n\nCompact or Smallest shows more labels and tags at once\n\nIf they feel hard to tap, switch back to Normal"
+            "value" : "Changes the padding and spacing of payee and tag capsules\n\nThe text size stays the same\n\nCompact or Smallest shows more payees and tags at once\n\nIf they feel hard to tap, switch back to Normal"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ラベルとタグのカプセルの余白と間隔を変えます\n\n文字サイズは変わりません\n\n狭めや最小にすると、一度に多くのラベルやタグを表示できます\n\n押しにくく感じたら、ふつうに戻してください"
+            "value" : "利用先とタグのカプセルの余白と間隔を変えます\n\n文字サイズは変わりません\n\n狭めや最小にすると、一度に多くの利用先やタグを表示できます\n\n押しにくく感じたら、ふつうに戻してください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "라벨과 태그 캡슐의 여백과 간격을 바꿉니다\n\n글자 크기는 바뀌지 않습니다\n\n작게나 최소로 하면 한 번에 더 많은 라벨과 태그를 볼 수 있습니다\n\n누르기 어렵다면 보통으로 되돌려 주세요"
+            "value" : "사용처와 태그 캡슐의 여백과 간격을 바꿉니다\n\n글자 크기는 바뀌지 않습니다\n\n작게나 최소로 하면 한 번에 더 많은 사용처와 태그를 볼 수 있습니다\n\n누르기 어렵다면 보통으로 되돌려 주세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "變更名稱與標籤膠囊的留白與間距\n\n文字大小不會改變\n\n選擇較小或最小，可一次顯示更多名稱與標籤\n\n若覺得不好點按，請改回一般"
+            "value" : "變更商家與標籤膠囊的留白與間距\n\n文字大小不會改變\n\n選擇較小或最小，可一次顯示更多商家與標籤\n\n若覺得不好點按，請改回一般"
           }
         }
       }
@@ -15739,13 +15739,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An: Betrag und Label eines neuen Eintrags per Sprache eingeben.\n\nNoch eine Weile im [β]-Prototyp-Feinschliff."
+            "value" : "An: Betrag und Empfänger eines neuen Eintrags per Sprache eingeben.\n\nNoch eine Weile im [β]-Prototyp-Feinschliff."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On: Use your voice to enter the amount and label of a new record.\n\nStill in [β] prototype tuning for a while."
+            "value" : "On: Use your voice to enter the amount and payee of a new record.\n\nStill in [β] prototype tuning for a while."
           }
         },
         "ja" : {
@@ -15757,13 +15757,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "켜면: 새 기록의 금액과 라벨을 음성으로 입력할 수 있습니다.\n\n아직 [β] 프로토타입 조정 단계입니다."
+            "value" : "켜면: 새 기록의 금액과 사용처를 음성으로 입력할 수 있습니다.\n\n아직 [β] 프로토타입 조정 단계입니다."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟：可用語音輸入新記錄的金額和標籤。\n\n仍處於 [β] 原型調整階段一段時間。"
+            "value" : "開啟：可用語音輸入新記錄的金額和商家。\n\n仍處於 [β] 原型調整階段一段時間。"
           }
         }
       }
@@ -15984,31 +15984,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teile anonyme Diagnosen zur Nutzung der Spracheingabe und zu Erkennungsfehlern.\n\nWenn aktiviert, können auch kurze, nicht zuordenbare Methoden-Begriffe als Verbesserungshinweise gesendet werden. Beträge, Labels und andere Zahlungsdetails werden nicht gesendet."
+            "value" : "Teile anonyme Diagnosen zur Nutzung der Spracheingabe und zu Erkennungsfehlern.\n\nWenn aktiviert, können auch kurze, nicht zuordenbare Methoden-Begriffe als Verbesserungshinweise gesendet werden. Beträge, Empfänger und andere Zahlungsdetails werden nicht gesendet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share anonymous diagnostics about voice input usage and recognition failures.\n\nWhen enabled, short payment-method phrases that could not be matched may also be sent as improvement hints. Amounts, labels, and other payment details are not sent."
+            "value" : "Share anonymous diagnostics about voice input usage and recognition failures.\n\nWhen enabled, short payment-method phrases that could not be matched may also be sent as improvement hints. Amounts, payees, and other payment details are not sent."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "音声入力の利用状況や認識失敗を匿名診断として共有します\n\nON の場合、手段の認識に使えなかった短い呼び方も改善ヒントとして送信します。金額やラベルなどの決済内容は送信しません"
+            "value" : "音声入力の利用状況や認識失敗を匿名診断として共有します\n\nON の場合、手段の認識に使えなかった短い呼び方も改善ヒントとして送信します。金額や利用先などの決済内容は送信しません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "음성 입력 사용 현황과 인식 실패에 관한 익명 진단을 공유합니다.\n\n켜면 인식에 사용하지 못한 짧은 결제 수단 표현도 개선 힌트로 전송될 수 있습니다. 금액·라벨 등 결제 내용은 전송되지 않습니다."
+            "value" : "음성 입력 사용 현황과 인식 실패에 관한 익명 진단을 공유합니다.\n\n켜면 인식에 사용하지 못한 짧은 결제 수단 표현도 개선 힌트로 전송될 수 있습니다. 금액·사용처 등 결제 내용은 전송되지 않습니다."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "共享有關語音輸入使用情況和識別失敗的匿名診斷。\n\n啟用後，無法匹配的簡短付款方式說法也可能作為改進提示傳送。金額、標籤等付款詳情不會傳送。"
+            "value" : "共享有關語音輸入使用情況和識別失敗的匿名診斷。\n\n啟用後，無法匹配的簡短付款方式說法也可能作為改進提示傳送。金額、商家等付款詳情不會傳送。"
           }
         }
       }
@@ -19869,31 +19869,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sag Betrag und Label"
+            "value" : "Sag Betrag und Empfänger"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Say the amount and label"
+            "value" : "Say the amount and payee"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "金額とラベルを言ってください"
+            "value" : "金額と利用先を言ってください"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "금액과 라벨을 말하세요"
+            "value" : "금액과 사용처를 말하세요"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請說出金額和標籤"
+            "value" : "請說出金額和商家"
           }
         }
       }

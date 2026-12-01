@@ -33,32 +33,32 @@ enum Scene: Int, CaseIterable {
 let copies: [String: [Copy]] = [
     "ja": [
         Copy(tab: "引き落とし状況", title: "引き落とし前後を<wbr>1画面で", text: "直近15日・次の15日・確認待ち・済み。<wbr>口座から落ちる前に<wbr>合計を確かめられます"),
-        Copy(tab: "新しい決済", title: "金額だけでも<wbr>保存できる", text: "よくあるラベルを押せば、<wbr>決済手段とタグも入ります"),
-        Copy(tab: "メニュー", title: "声でも<wbr>入力できる", text: "金額とラベルを<wbr>話すだけで<wbr>明細ができます。<wbr>直近15日の合計も<wbr>メニューで見えます"),
+        Copy(tab: "新しい決済", title: "金額だけでも<wbr>保存できる", text: "よくある利用先を押せば、<wbr>決済手段とタグも入ります"),
+        Copy(tab: "メニュー", title: "声でも<wbr>入力できる", text: "金額と利用先を<wbr>話すだけで<wbr>明細ができます。<wbr>直近15日の合計も<wbr>メニューで見えます"),
         Copy(tab: "決済手段", title: "カードごとに<wbr>締日と支払日", text: "締日/支払日型と<wbr>N日後型に対応。<wbr>カードごとに<wbr>引き落とし日を<wbr>割り出します"),
     ],
     "en-US": [
         Copy(tab: "Debit Status", title: "Before and after debit, on one screen", text: "Next 15 days, the 15 after, past due and paid. Check the total before it leaves your account."),
-        Copy(tab: "New Payment", title: "Save with just the amount", text: "Tap a frequent label to fill in the method and tags. Add the details later."),
-        Copy(tab: "Menu", title: "Enter it by voice", text: "Say the amount and label to create an entry. The recent total shows right on the menu."),
+        Copy(tab: "New Payment", title: "Save with just the amount", text: "Tap a frequent payee to fill in the method and tags. Add the details later."),
+        Copy(tab: "Menu", title: "Enter it by voice", text: "Say the amount and payee to create an entry. The recent total shows right on the menu."),
         Copy(tab: "Pay Methods", title: "Closing and payment day per card", text: "Supports closing/payment-day and N-day billing, so each card knows its debit date."),
     ],
     "de-DE": [
         Copy(tab: "Abbuchungsstatus", title: "Vor und nach der Abbuchung im Blick", text: "Nächste 15 Tage, die 15 danach, überfällig und bezahlt. Prüfe die Summe, bevor sie abgebucht wird."),
-        Copy(tab: "Neue Zahlung", title: "Schon mit dem Betrag speichern", text: "Tippe auf ein häufiges Label, und Methode und Tags werden ergänzt. Details später nachtragen."),
-        Copy(tab: "Menü", title: "Auch per Sprache erfassen", text: "Sag Betrag und Label, schon ist der Eintrag da. Die aktuelle Summe steht direkt im Menü."),
+        Copy(tab: "Neue Zahlung", title: "Schon mit dem Betrag speichern", text: "Tippe auf einen häufigen Empfänger, und Methode und Tags werden ergänzt. Details später nachtragen."),
+        Copy(tab: "Menü", title: "Auch per Sprache erfassen", text: "Sag Betrag und Empfänger, schon ist der Eintrag da. Die aktuelle Summe steht direkt im Menü."),
         Copy(tab: "Methoden", title: "Abrechnungs- und Zahltag je Karte", text: "Abrechnungs-/Zahltag oder N Tage: So kennt jede Karte ihren Abbuchungstag."),
     ],
     "ko": [
         Copy(tab: "출금 상태", title: "출금 전후를 한 화면에서", text: "최근 15일, 다음 15일, 확인 대기, 출금 완료. 계좌에서 빠져나가기 전에 합계를 확인할&nbsp;수&nbsp;있습니다"),
-        Copy(tab: "새 결제", title: "금액만으로도 저장", text: "자주 쓰는 라벨을 누르면 결제 수단과 태그가 채워집니다. 자세한 내용은 나중에 고칠&nbsp;수&nbsp;있습니다"),
-        Copy(tab: "메뉴", title: "음성으로도 입력", text: "금액과 라벨을 말하기만 하면 내역이 만들어집니다. 최근 15일 합계도 메뉴에서 볼&nbsp;수&nbsp;있습니다"),
+        Copy(tab: "새 결제", title: "금액만으로도 저장", text: "자주 쓰는 사용처를 누르면 결제 수단과 태그가 채워집니다. 자세한 내용은 나중에 고칠&nbsp;수&nbsp;있습니다"),
+        Copy(tab: "메뉴", title: "음성으로도 입력", text: "금액과 사용처를 말하기만 하면 내역이 만들어집니다. 최근 15일 합계도 메뉴에서 볼&nbsp;수&nbsp;있습니다"),
         Copy(tab: "결제 수단", title: "카드마다 마감일과 결제일", text: "마감일/결제일형과 N일 후형에 대응해 카드마다 출금일을 계산합니다"),
     ],
     "zh-Hant": [
         Copy(tab: "扣款狀態", title: "扣款前後<wbr>一個畫面掌握", text: "近15天、接下來15天、<wbr>待確認、已扣款。<wbr>從帳戶扣款前<wbr>先確認合計"),
-        Copy(tab: "新建付款", title: "只填金額<wbr>也能儲存", text: "點一下常用標籤，<wbr>付款方式與標籤<wbr>也會一併填入。<wbr>細節之後再補"),
-        Copy(tab: "選單", title: "也能<wbr>用語音輸入", text: "只要說出金額與標籤，<wbr>就能建立明細。<wbr>近15天合計<wbr>也顯示在選單上"),
+        Copy(tab: "新建付款", title: "只填金額<wbr>也能儲存", text: "點一下常用商家，<wbr>付款方式與標籤<wbr>也會一併填入。<wbr>細節之後再補"),
+        Copy(tab: "選單", title: "也能<wbr>用語音輸入", text: "只要說出金額與商家，<wbr>就能建立明細。<wbr>近15天合計<wbr>也顯示在選單上"),
         Copy(tab: "付款方式", title: "每張卡的<wbr>結算日與付款日", text: "支援結算日/付款日型<wbr>與N天後型，<wbr>依卡片算出扣款日"),
     ],
 ]
