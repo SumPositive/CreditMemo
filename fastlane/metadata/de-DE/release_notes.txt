@@ -1,9 +1,9 @@
-Änderungen in 2.9.1
-- Neue Zahlung: Gibt es bereits eine Zahlung mit gleichem Datum und Betrag, wirst du vor dem Sichern um Bestätigung gebeten
-- Betragstastatur: Unten rechts gibt es jetzt eine Bestätigungstaste. Wie bisher wird deine Eingabe auch beim Schließen übernommen
-- Methoden: Eine Methode mit Zahlungen wird jetzt nicht gelöscht, sondern als „Gekündigt“ behalten, damit der Verlauf erhalten bleibt. Löschst du eine gekündigte Methode, werden auch alle ihre Zahlungen gelöscht
-- Abbuchungsbeleg: Offene und bezahlte Posten werden jetzt gemeinsam angezeigt. Als bezahlt markierte Posten verschwinden nicht mehr aus der Liste
-- Tags: Du kannst jetzt wählen, wie du Tags auswählst: „Wählen & Fertig“ oder „Ein Tipp“
-- Zahlungsliste: Hat eine Zahlung keine Bezeichnung, wird stattdessen die erste Zeile der Notizen angezeigt
-- Abbuchungsstatus: Fehler behoben, durch die bezahlte Posten manchmal als offen angezeigt wurden oder beim Filtern nach Tag Zahlungen anderer Methoden erschienen
-- Backup: Schlägt der Export fehl, wird keine unvollständige Datei mehr geteilt. Nach dem Teilen wird die temporäre Datei gelöscht
+Änderungen in 2.9.2
+- „Label“ heißt jetzt „Empfänger“. An der Bedienung ändert sich nichts
+- Zahlungen: Nach dem Empfänger wird jetzt die erste Zeile der Notizen angezeigt, bei Bedarf auf bis zu zwei Zeilen umbrochen
+- Zahlung kopieren: In den Einstellungen kannst du jetzt wählen, ob das Datum auf heute gesetzt oder vom Original übernommen wird
+- Abgleichmodus: Du kannst Posten jetzt sperren und entsperren
+- Abbuchungsbeleg: Öffnest du ihn über eine offene Zeile, werden bereits bezahlte Posten am Ende in einer Zeile zusammengefasst. Tippe darauf, um sie aufzuklappen
+- Abbuchungsstatus: „Methode (Abgleich)“ passt jetzt in eine Zeile, und alle drei Optionen haben dieselbe Schriftgröße
+- Abbuchungsstatus: Fehler behoben, durch den beim Öffnen einer Zeile „Kein Konto“ oder „Keine Methode“ oder einer Methodenzeile mit Kontofilter Posten anderer Konten oder Methoden erschienen
+- Abbuchungsbeleg: Fehler behoben, durch den der vorherige Betrag angezeigt wurde, wenn die Summe z. B. nach einer Erstattung 0 wurde oder kein Posten mehr zum Tag passte

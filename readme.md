@@ -37,7 +37,28 @@
 ![Version](https://img.shields.io/badge/version-2.9.0-brightgreen)
 [![App Store](https://img.shields.io/badge/App%20Store-Download-blue)](https://apps.apple.com/us/app/id432458298)
 
-## バージョン 2.9.1（準備中）の主な変更
+## バージョン 2.9.2（準備中）の主な変更
+
+- **「ラベル」の呼び名を「利用先」に変更**（文言のみ。`zName`・`usePoint`・`record.filter.label` などのキーやコード上の名前は変えていない）
+  - 訳語：en Payee / de Empfänger / ko 사용처 / zh-Hant 商家（タグは 標籤）。zh-Hant は旧訳の 名稱・標籤 の揺れを解消
+  - 音声入力のキーワード（`VoiceInputParser.labelKeywordPattern`）は「利用先は」「payee」を追加し、旧称の「ラベルは」「label」も受け付ける
+- **決済明細のセル：利用先＋メモ1行目を最大2行**（`RecordSummaryRow`）
+  - 利用先の後ろにメモの最初の行を控えめな色で続ける（`recordLabelLine`）。利用先が空なら従来どおりメモを代わりに表示
+  - タグを同じ行に置けるかの判定（`ViewThatFits`）は利用先だけの幅で行い、メモの長さで変わらないよう `LabelMeasuredLayout` で幅と高さを分けて測る
+- **コピー時の利用日を設定で選択**（`CopyDateMode`、`AppStorageKey.copyDateMode`。既定は今日）
+  - 決済一覧・引き落とし明細のスワイプコピーで仮明細を作る時点で日付を決め、`RecordEditView.presetUseDate` で編集画面へ渡す
+- **照合モードで明細のロックを切り替え**（`ReconciliationPartRow`）
+  - 通常表示と同じ `toggleCheck` でその場で保存する（照合の破棄では戻らない）。仮移動中の明細は確定時にロックを付け直すため押せない
+- **引き落とし明細：開く前から済みの明細を末尾の1行にたたむ**（`CollapsedPaidPartsRow`）
+  - 未払の行から開いた時だけ。開いた時点の済み明細を「決済ID＋回」で覚え（明細編集でパーツが作り直されても追える）、今も済みのものだけたたむ。照合モード・済みの行から開いた時は全表示
+- **引き落とし状況：「手段（照合）」を1行に**（`PaymentGroupRadioPicker`）
+  - 1行に収まる `DynamicTypeSize` まで1段ずつ下げ、そのサイズを3項目にそろえる。項目の幅は比率で決まるので文字サイズに依存しない
+- **不具合修正**
+  - 「口座 未選択」「決済手段 未選択」の行から開くと絞り込みが nil になり、同日の全請求を表示していた。`InvoiceListFilter.Scope` に `noCard` / `noBank` を追加
+  - 口座で絞り込んで手段の行から開くと、口座の別の手段も表示していた。`rowCardIDs` による手段の絞り込みをタグ以外でも効かせる
+  - 引き落とし明細の合計が0円（返金で相殺・タグの対象0件）だと開いた時点の金額を表示していた。`currentDisplayAmount` は常に表示中の明細の合計にし、`displayAmount` を削除
+
+## バージョン 2.9.1 の主な変更
 
 - **新しい決済：保存時に重複を確認**（`RecordEditView.saveCheckingDuplicate`）
   - 新規（コピー新規含む）で、利用日（同じ日・時刻は見ない）と金額が同じ明細が既にあれば、独自ダイアログで「キャンセル／保存する」を選ばせる。決済手段・ラベルは比べない。編集と金額0の下書き保存は対象外

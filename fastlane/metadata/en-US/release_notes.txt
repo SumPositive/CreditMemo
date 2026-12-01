@@ -1,9 +1,9 @@
-2.9.1 Updates
-- New Payment: If a payment with the same date and amount already exists, you're asked to confirm before saving
-- Amount keypad: Added a confirm button at the bottom right. As before, simply closing the keypad also applies your input
-- Pay Methods: A method that has payments is now kept as "Closed" instead of being deleted, so you can still see its history. Deleting a closed method also deletes all of its payments
-- Debit Statement: Unpaid and paid items are now shown together. Marking an item as paid no longer removes it from the list
-- Tags: You can now choose how to pick tags: "Select & Done" or "One Tap"
-- Payment List: When a payment has no label, the first line of its notes is shown instead
-- Debit Status: Fixed paid items sometimes appearing as unpaid, and payments from another method being mixed in when filtering by tag
-- Backup: An incomplete file is no longer shared if exporting fails. The temporary file is deleted after sharing
+2.9.2 Updates
+- "Label" is now called "Payee". Nothing else about how it works has changed
+- Payments: The first line of the notes now appears after the payee, wrapping to up to two lines when long
+- Copying a payment: You can now choose in Settings whether the date is set to today or copied from the original
+- Reconcile mode: You can now lock and unlock items
+- Debit Statement: When opened from an unpaid row, items that were already paid are folded into one row at the end. Tap it to expand
+- Debit Status: "Method (Reconcile)" now fits on one line, and all three options use the same text size
+- Debit Status: Fixed items from another account or method being mixed in when opening a "No Account" or "No Method" row, or a method row while filtering by account
+- Debit Statement: Fixed the previous amount being shown when the total became zero, such as after a refund, or when no items matched the tag
