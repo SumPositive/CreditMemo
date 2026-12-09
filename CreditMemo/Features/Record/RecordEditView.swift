@@ -673,7 +673,20 @@ private var isValid: Bool {
         isUsePointFocused = false
         DispatchQueue.main.async {
             zName = candidate
+            // 利用先が決まったら、続けて金額を入れられるようにテンキーを開く
+            openAmountPadIfAmountMissing()
         }
+    }
+
+    /// 新しい決済で利用先を選んだ時、金額が未定ならテンキーを開いて金額欄へ誘導する。
+    /// 利用先を選ぶ操作の続きなので「テンキー自動表示」設定（画面を開いた時の自動表示）とは別に、常に開く
+    private func openAmountPadIfAmountMissing() {
+        guard isNew, nAmount == 0,
+              !isCoreFieldsLocked, !SnapshotSeed.isActive else { return }
+        // 分割金額を入力中なら閉じてから金額のテンキーに切り替える
+        closePartAmountPad()
+        // キーボードを閉じ終えてから出す（重なって表示が乱れないように）
+        DispatchQueue.main.async { showAmountPad = true }
     }
 
     /// 入力語と一致した部分を太字にして、どこが引っかかったか分かるようにする
@@ -889,8 +902,8 @@ private var isValid: Bool {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        // 独自テンキー表示中は戻るも隠す（ナビゲーションバー自体は残し、背面を動かさない）
-        .navigationBarBackButtonHidden(isKeypadShown || {
+        // 戻るは変更が無い時だけ出す。テンキー表示中もキャンセル・保存と同じく押せる
+        .navigationBarBackButtonHidden({
             switch mode {
             case .addNew:  return hasChanges
             case .addCopy: return true     // コピー新規は常にキャンセルで閉じる
@@ -958,7 +971,6 @@ private var isValid: Bool {
                                 .symbolRenderingMode(.hierarchical)
                                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         }
-                        .disabled(isKeypadShown)
                     }
                 }
             }
@@ -970,9 +982,18 @@ private var isValid: Bool {
                         if case .addCopy = mode { return true }
                         return hasChanges
                     }()
-                    Button("button.save") { saveCheckingDuplicate() }
-                        // 独自テンキー表示中は背面の保存を押せないようにする
-                        .disabled(!isValid || isKeypadShown)
+                    Button("button.save") {
+                        if showAmountPad {
+                            // 金額テンキーを開いたままの保存は、テンキーを閉じてから保存する。
+                            // 金額は入力のたびに反映済みなので、閉じても入力は失われない
+                            hideKeypads()
+                            DispatchQueue.main.async { saveCheckingDuplicate() }
+                        } else {
+                            saveCheckingDuplicate()
+                        }
+                    }
+                        // 分割金額テンキー表示中は配分の途中なので、背面の保存を押せないようにする
+                        .disabled(!isValid || showPartAmountPad)
                         .fontWeight(emphasizeSave ? .semibold : .regular)
                         .foregroundStyle(emphasizeSave ? .blue : .secondary)
                 }
@@ -1281,11 +1302,12 @@ private var isValid: Bool {
                 .padding(.horizontal, isDiscardArmed ? 16 : 0)
         }
         .tint(isDiscardArmed ? .red : .accentColor)
-        // 独自テンキー表示中は背面のキャンセルを押せないようにする
-        .disabled(isKeypadShown)
     }
 
     private func handleCancelTapped() {
+        // テンキーを開いたままのキャンセルは、先にテンキーを閉じてからいつもの流れへ進む
+        // （変更があれば破棄の確認を出すので、閉じておかないと確認中のフォームが隠れる）
+        if isKeypadShown { hideKeypads() }
         guard hasChanges else {
             dismiss()
             return
@@ -1745,8 +1767,10 @@ private var isValid: Bool {
         normalizePartAmountOverridesIfNeeded()
         // 金額入力後はフォーカスを外して類似決済を見やすくする
         DispatchQueue.main.async { isUsePointFocused = false }
+        // 利用先を入れた後に開いたテンキーなら、入力を捨てないよう閉じない
         if isNew && nAmount == 0 && autoOpenAmountPad
-            && !showsFrequentCapsules && !didPickFrequentPayment {
+            && !showsFrequentCapsules && !didPickFrequentPayment
+            && zName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             DispatchQueue.main.async { dismiss() }
         }
     }
@@ -3456,6 +3480,8 @@ private var isValid: Bool {
         }
         // 金額0でも保存できるように、選択中カプセルの id を記録する
         pickedFrequentID = fp.id
+        // 金額なしのカプセルで金額が未定なら、続けて金額を入れられるようにテンキーを開く
+        openAmountPadIfAmountMissing()
     }
 
     // MARK: - Similar Records
